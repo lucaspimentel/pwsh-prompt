@@ -39,6 +39,20 @@ Or to install a specific version:
 $version = "1.0.0"; irm https://raw.githubusercontent.com/lucaspimentel/pwsh-prompt/main/install-remote.ps1 | iex
 ```
 
+On Linux (with PowerShell already installed):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lucaspimentel/pwsh-prompt/main/install-remote.sh | sh
+```
+
+Or to install a specific version:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lucaspimentel/pwsh-prompt/main/install-remote.sh | sh -s -- 1.0.0
+```
+
+Release binaries are published for Windows x64 and Linux x64; on other platforms, build from source.
+
 ### Install from Source
 
 Clone the repository and run the installation script:
@@ -47,15 +61,24 @@ Clone the repository and run the installation script:
 ./install-local.ps1
 ```
 
+```sh
+./install-local.sh
+```
+
 This will build the native binary (Rust toolchain required) and install it to `~/.local/bin/pwsh-prompt`.
 
 Options:
-- `-Force` — skip confirmation prompts and overwrite existing installation
-- `-Update` — pull latest changes from the remote before building
+- `-Force` / `--force` — skip confirmation prompts and overwrite existing installation
+- `-Update` / `--update` — pull latest changes from the remote before building
 
 ```powershell
 # Pull latest and install without prompts
 ./install-local.ps1 -Update -Force
+```
+
+```sh
+# Pull latest and install without prompts
+./install-local.sh --update --force
 ```
 
 ### Setup
@@ -86,7 +109,7 @@ pwsh-prompt --version
 ## Building Manually
 
 The Rust implementation in `src/pwsh-prompt-rs` is a byte-compatible port of
-the C# tool and is the build target for releases and `install-local.ps1`.
+the C# tool and is the build target for releases and the `install-local` scripts.
 
 ```powershell
 # Rust build (release)
@@ -142,8 +165,10 @@ pwsh-prompt/
 │       ├── src/              # One module per C# file, plus path/ANSI helpers
 │       ├── init.ps1          # Init script template (extracted from the C#)
 │       └── parity.ps1        # Byte-parity harness against the C# binary
-├── install-local.ps1         # Build from source and install
-├── install-remote.ps1        # Download from GitHub releases and install
+├── install-local.ps1         # Build from source and install (PowerShell)
+├── install-local.sh          # Build from source and install (POSIX shell)
+├── install-remote.ps1        # Download from GitHub releases and install (PowerShell)
+├── install-remote.sh         # Download from GitHub releases and install (POSIX shell)
 └── pwsh-prompt.slnx          # Solution file
 ```
 

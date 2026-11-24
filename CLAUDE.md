@@ -31,7 +31,7 @@ The two must stay byte-compatible: `init` output, rendered `prompt` output, CLI 
 - **Quick build test**: `dotnet build src/pwsh-prompt -c Release -f net10.0` (verifies code compiles)
 - **Publish (Windows)**: `dotnet publish src/pwsh-prompt -c release -r win-x64 --output ./publish`
 - **Publish (Linux)**: `dotnet publish src/pwsh-prompt -c release -r linux-x64 --output ./publish`
-- **Install**: `./install-local.ps1` - builds and installs to `~/.local/bin/pwsh-prompt`
+- **Install**: `./install-local.ps1` (PowerShell) or `./install-local.sh` (POSIX shell) - builds and installs to `~/.local/bin/pwsh-prompt`
 
 The `install-local.ps1` script handles platform detection, building, and installation automatically.
 
@@ -122,5 +122,5 @@ Alternatively, manually:
 
 ### Installation Scripts
 
-- **install-remote.ps1**: Downloads pre-built binaries from GitHub releases (no build tools required)
-- **install-local.ps1**: Builds from source and installs locally
+- **install-remote.ps1** / **install-remote.sh**: Downloads pre-built binaries from GitHub releases (no build tools required). The `.sh` variant supports Linux x64, mirroring the release assets.
+- **install-local.ps1** / **install-local.sh**: Builds from source and installs locally. The `.sh` variant runs `cargo build --release --locked` on the `src/pwsh-prompt-rs` crate.
